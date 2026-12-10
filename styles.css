@@ -1,0 +1,306 @@
+/* Reseteo básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    /* Fondo degradado de pag.html */
+    background: linear-gradient(to bottom, #1e5799 0%, #2989d8 50%, #7db9e8 100%);
+    background-attachment: fixed;
+    color: rgba(255, 255, 255, 0.9);
+    
+    font-family: sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 40px;
+}
+
+/* ==========================================
+   CANVAS ESTELA DEL RATÓN
+   ========================================== */
+#estelaCanvas {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 9998;
+}
+
+/* ==========================================
+   MENÚ SUPERIOR
+   ========================================== */
+.header-menu {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto 40px auto;
+}
+
+/* Logo configurado para que no se corte ni distorsione */
+.logo-img {
+    height: 45px; 
+    width: auto;
+    object-fit: contain; 
+}
+
+.theme-toggle {
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: 500;
+    font-size: 14px;
+    color: #fff;
+}
+
+/* ==========================================
+   TOOLBAR DESLIZABLE (UIVERSE ADAPTADA)
+   ========================================== */
+.toolbar-wrap {
+    --color-pure: #1e5799;
+    --color-primary: rgba(255, 255, 255, 0.12);
+    --color-secondary: #ffffff;
+    --muted: rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.wrap {
+    --round: 10px;
+    --p-x: 6px;
+    --p-y: 4px;
+    --w-label: 105px;
+    display: flex;
+    align-items: center;
+    padding: var(--p-y) var(--p-x);
+    position: relative;
+    background: var(--color-primary);
+    border-radius: var(--round);
+    max-width: 100%;
+    z-index: 1;
+}
+
+.wrap input {
+    height: 0;
+    width: 0;
+    position: absolute;
+    overflow: hidden;
+    display: none;
+    visibility: hidden;
+}
+
+.label {
+    cursor: pointer;
+    outline: none;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-secondary);
+    background: transparent;
+    padding: 8px 12px;
+    width: var(--w-label);
+    min-width: var(--w-label);
+    text-decoration: none;
+    user-select: none;
+    transition: color 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.wrap input[class*="rd-"]:checked + label {
+    color: var(--color-pure);
+}
+
+.bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: absolute;
+    transform-origin: 0 0 0;
+    height: 100%;
+    width: var(--w-label);
+    z-index: 0;
+    transition: transform 0.4s cubic-bezier(0.33, 0.83, 0.99, 0.98);
+}
+
+.slidebar {
+    position: absolute;
+    height: calc(100% - (var(--p-y) * 2));
+    width: var(--w-label);
+    border-radius: calc(var(--round) - var(--p-y));
+    background: var(--muted);
+    transform-origin: 0 0 0;
+    z-index: 0;
+    transition: transform 0.4s cubic-bezier(0.33, 0.83, 0.99, 0.98);
+}
+
+/* Desplazamiento del indicador */
+.rd-1:checked ~ .bar,
+.rd-1:checked ~ .slidebar,
+.rd-1 + label:hover ~ .slidebar {
+    transform: translateX(0) scaleX(1);
+}
+
+.rd-2:checked ~ .bar,
+.rd-2:checked ~ .slidebar,
+.rd-2 + label:hover ~ .slidebar {
+    transform: translateX(100%) scaleX(1);
+}
+
+.rd-3:checked ~ .bar,
+.rd-3:checked ~ .slidebar,
+.rd-3 + label:hover ~ .slidebar {
+    transform: translateX(200%) scaleX(1);
+}
+
+/* ==========================================
+   CONTENEDOR CENTRAL DE APPS
+   ========================================== */
+.container {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;    
+    justify-content: center; 
+    gap: 20px;             
+}
+
+.nav-links {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* Estilo base para las imágenes interactivas */
+.img-box {
+    display: block;
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.img-box:hover {
+    transform: scale(1.05);
+}
+
+.item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    width: fit-content;
+}
+
+/* ==========================================
+   SUBMENÚ
+   ========================================== */
+.submenu {
+    display: flex;
+    gap: 15px;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    margin-top: 0;
+    padding: 0 10px;
+    transition: max-height 0.4s ease, opacity 0.4s ease, margin-top 0.4s ease, padding 0.4s ease;
+    pointer-events: none;
+}
+
+.sub-img {
+    width: 65px;
+    height: 65px;
+}
+
+@media (hover: hover) {
+    .item.has-submenu:hover .submenu {
+        max-height: 150px;
+        opacity: 1;
+        margin-top: 15px; 
+        padding-top: 5px;
+        padding-bottom: 5px;
+        pointer-events: auto;
+    }
+}
+
+.item.has-submenu.active .submenu {
+    max-height: 150px;
+    opacity: 1;
+    margin-top: 15px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    pointer-events: auto;
+}
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+.footer {
+    font-size: 14px;
+    color: #fff;
+    margin-top: auto;
+    padding-top: 40px;
+    font-weight: 500;
+    font-family: 'Courier New', Courier, monospace;
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    text-align: center;
+    gap: 15px;
+}
+
+/* ==========================================
+   CONTROL DE VISTAS EN INDEX (SIN REDIRECCIÓN)
+   ========================================== */
+.seccion-vista {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+    opacity: 0;
+    transition: opacity 0.25s ease-in-out;
+}
+
+.seccion-vista.active {
+    display: flex;
+    opacity: 1;
+}
+
+/* ==========================================
+   DISEÑO RESPONSIVE (CELULARES)
+   ========================================== */
+@media (max-width: 600px) {
+    body {
+        padding: 20px;
+    }
+    
+    .header-menu {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .submenu {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .item.has-submenu.active .submenu {
+        max-height: 150px; 
+    }
+    
+    /* Oculta las descargas de ejecutables de PC en pantallas móviles */
+    .submenu .os-windows,
+    .submenu .os-linux {
+        display: none !important;
+    }
+}

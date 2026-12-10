@@ -1,40 +1,138 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/x-icon" href="icono.ico">
     <title>josesoto8</title>
-    <link rel="stylesheet" href="Download.css">
+    <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
 
-    <!-- MENÚ SUPERIOR -->
+    <!-- MENÚ SUPERIOR CON TOOLBAR DE UIVERSE -->
     <header class="header-menu">
         <div class="logo">
-            <!-- Quitamos las clases img-box y large para evitar recortes -->
             <img src="1.png" alt="Logo José Soto" class="logo-img">
         </div>
-        <nav class="nav-links">
-            <a href="index.html">| Inicio |</a>
-            <a href="Download.html">Descargas |</a>
-            <a href="acerca.html">Acerca de</a>
+
+        <nav class="toolbar-wrap">
+            <div class="wrap">
+                <input checked="" type="radio" id="rd-1" name="radio" class="rd-1" hidden="" />
+                <label for="rd-1" class="label" style="--index: 0;"><span>Inicio</span></label>
+
+                <input type="radio" id="rd-2" name="radio" class="rd-2" hidden="" />
+                <label for="rd-2" class="label" style="--index: 1;"><span>Descargas</span></label>
+
+                <input type="radio" id="rd-3" name="radio" class="rd-3" hidden="" />
+                <label for="rd-3" class="label" style="--index: 2;"><span>Acerca de</span></label>
+
+                <div class="bar"></div>
+                <div class="slidebar"></div>
+            </div>
         </nav>
+
         <div class="theme-toggle">
-            <span>"icono tema"</span>
+            <span>"07/05/25"</span>
         </div>
     </header>
 
     <main class="container">
+        <!-- VISTA: INICIO -->
+        <section id="sec-inicio" class="seccion-vista active">
+            <p class="nav-links">Selecciona una opción del menú superior.</p>
+        </section>
+
+        <!-- VISTA: DESCARGAS (Tus aplicaciones interactivas) -->
+        <section id="sec-descargas" class="seccion-vista">
+            <!-- Safewill Data -->
+            <div class="item has-submenu">
+                <img src="2.png" alt="Safewill Data" class="img-box trigger" title="Safewill Data">
+                <div class="submenu">
+                    <!-- Enlace Windows -->
+                    <a class="os-windows"
+                        href="https://github.com/josesoto8/Safewill-Data/releases/download/v1.0.0/Safewill.Data.exe"
+                        target="_blank">
+                        <img src="4.png" alt="Descarga .exe" class="img-box sub-img" title="Descargar programa">
+                    </a>
+                    <!-- Enlace Linux -->
+                    <a class="os-linux" href="https://ejemplo.com/link5" target="_blank">
+                        <img src="5.png" alt="GNU/Linux" class="img-box sub-img" title="GNU/Linux">
+                    </a>
+                    <a href="SafewillDataWeb.html" target="_blank">
+                        <img src="6.png" alt="Safewill Data Web" class="img-box sub-img" title="Safewill Data Web">
+                    </a>
+                    <a id="safewill-github" href="https://github.com/josesoto8/Safewill-Data" target="_blank">
+                        <img src="7.png" alt="Repositorio Github" class="img-box sub-img" title="Repositorio de GitHub">
+                    </a>
+                </div>
+            </div>
+
+            <!-- VSData -->
+            <div class="item has-submenu">
+                <img src="3.png" alt="VSData" class="img-box trigger" title="VSData">
+                <div class="submenu">
+                    <!-- Enlace Windows -->
+                    <a class="os-windows" href="https://github.com/josesoto8/VSData/releases/download/v1.0.0/VSData.exe"
+                        target="_blank">
+                        <img src="4.png" alt="Descarga .exe" class="img-box sub-img" title="Descargar programa">
+                    </a>
+                    <!-- Enlace Linux -->
+                    <a class="os-linux" href="https://ejemplo.com/link5" target="_blank">
+                        <img src="5.png" alt="GNU/Linux" class="img-box sub-img" title="GNU/Linux">
+                    </a>
+                    <a href="VSDataWeb.html" target="_blank">
+                        <img src="6.png" alt="VSData Web" class="img-box sub-img" title="VSData Web">
+                    </a>
+                    <a id="vsdata-github" href="https://github.com/josesoto8/VSData" target="_blank">
+                        <img src="7.png" alt="Repositorio Github" class="img-box sub-img" title="Repositorio de GitHub">
+                    </a>
+                </div>
+            </div>
+
+            <!-- Pairy -->
+            <div class="item has-submenu">
+                <img src="8.png" alt="Pairy" class="img-box trigger" title="Pairy">
+                <div class="submenu">
+                    <!-- Windows (solo visible si estás en Windows desde PC) -->
+                    <a class="os-windows" href="https://github.com/josesoto8/Pairy/releases/download/v1.0.0/Pairy.exe"
+                        target="_blank">
+                        <img src="4.png" alt="Descarga .exe" class="img-box sub-img" title="Descargar programa">
+                    </a>
+
+                    <!-- Linux (solo visible si estás en Linux desde PC) -->
+                    <a class="os-linux" href="https://ejemplo.com/link5" target="_blank">
+                        <img src="5.png" alt="GNU/Linux" class="img-box sub-img" title="GNU/Linux">
+                    </a>
+
+                    <!-- Repositorio (visible siempre en PC y la única opción visible en móvil) -->
+                    <a class="vsdata-gh-alt" href="https://github.com/josesoto8/Pairy" target="_blank">
+                        <img src="7.png" alt="Repositorio Github" class="img-box sub-img" title="Repositorio de GitHub">
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- VISTA: ACERCA DE -->
+        <section id="sec-acerca" class="seccion-vista">
+            <p class="nav-links" style="max-width: 480px; text-align: center; line-height: 1.6;">
+                Herramientas offline y procesamiento de datos para estaciones de monitoreo y análisis técnico.
+            </p>
+        </section>
     </main>
 
     <!-- FOOTER -->
     <footer class="footer">
-        <img src="https://hits.sh/josesoto8.github.io.svg?style=for-the-badge&label=visitas&color=000000&labelColor=000000" alt="Visitas" />
+        <img src="https://hits.sh/josesoto8.github.io.svg?style=for-the-badge&label=visitas&color=000000&labelColor=000000"
+            alt="Visitas" />
         <span>2026. José Soto</span>
     </footer>
 
-    <!-- NUEVO SCRIPT SIN ILUSTRACIONES -->
-    <script src="Download.js"></script>
+    <!-- CANVAS DE LA ESTELA DEL RATÓN -->
+    <canvas id="estelaCanvas"></canvas>
+
+    <script src="script.js"></script>
 </body>
+
 </html>
